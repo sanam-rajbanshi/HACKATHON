@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart City Traffic Routing - Biratnagar</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚦 Smart City Traffic Routing</h1>
+            <p class="subtitle">Real-time Navigation with Turn-by-Turn Directions</p>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="section">
+                    <h3>📍 Trip Details</h3>
+                    <div class="form-group">
+                        <label for="start">Starting Location</label>
+                        <input type="text" id="start" placeholder="Enter starting point">
+                        <button class="location-btn" onclick="useCurrentLocation('start')">📍 Use My Location</button>
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+                        <input type="text" id="destination" placeholder="Enter destination">
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>🚶 Travel Mode</h3>
+                    <div class="travel-mode">
+                        <div class="mode-btn" onclick="selectMode('walk')" id="mode-walk">
+                            🚶
+                            <span class="mode-label">Walk</span>
+                        </div>
+                        <div class="mode-btn active" onclick="selectMode('bike')" id="mode-bike">
+                            🚴
+                            <span class="mode-label">Bike</span>
+                        </div>
+                        <div class="mode-btn" onclick="selectMode('drive')" id="mode-drive">
+                            🚗
+                            <span class="mode-label">Drive</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>👤 User Profile</h3>
+                    <div class="form-group">
+                        <label for="userType">I am a...</label>
+                        <select id="userType">
+                            <option value="commuter">Regular Commuter</option>
+                            <option value="delivery">Delivery Driver</option>
+                            <option value="emergency">Emergency Service</option>
+                            <option value="tourist">Tourist</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="calculateRoutes()" id="findRouteBtn">🔍 Find Best Routes</button>
+
+                <div class="info-box">
+                    <strong>💡 Tip:</strong> Click on the map to set start (green) and destination (red) points!
+                </div>
+            </aside>
+
+            <main class="map-container">
+                <div id="map"></div>
+
+                <div id="loadingIndicator" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Calculating optimal routes...</p>
+                </div>
+
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+                <div class="routes-panel" id="routesPanel"></div>
+            </main>
+        </div>
+    </div>
+ <script src="main.js"></script>
+    
+</body>
+</html>
